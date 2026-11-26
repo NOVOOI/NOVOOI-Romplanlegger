@@ -30,13 +30,14 @@
    if(!nearest||distance<nearest.distance)nearest={distance,x:b.x+gx*c+gz*s,z:b.z-gx*s+gz*c};
    for(const axis of ['x','z']){
     const edge=(axis==='x'?aw+b.w:ad+b.d)/2,across=axis==='x'?z:x,span=axis==='x'?Math.abs(ad-b.d)/2:Math.abs(aw-b.w)/2,offset=axis==='x'?gz:gx;
-    const limits=[0,-span,span],aligned=limits.reduce((v,n)=>Math.abs(n-across)<Math.abs(v-across)?n:v,offset),tangent=Math.abs(aligned-across)<=2?aligned:offset;
+    const limits=[0,-span,span],aligned=limits.reduce((v,n)=>Math.abs(n-across)<Math.abs(v-across)?n:v,limits[0]),tangent=Math.abs(aligned-across)<=3?aligned:offset;
     if(Math.abs(tangent)>=(axis==='x'?(ad+b.d):(aw+b.w))/2-.05)continue;
     const nx=axis==='x'?(x<0?-1:1)*edge:tangent,nz=axis==='z'?(z<0?-1:1)*edge:tangent,dist=Math.hypot(x-nx,z-nz);
-    if(dist>tolerance||best&&dist>=best.dist)continue;
+    if(dist>tolerance)continue;
     const next={x:b.x+nx*c+nz*s,z:b.z-nx*s+nz*c,rot:angle};
     if(others.some(o=>penetration({...a,...next,bottom:0,top:1},{...o,bottom:0,top:1})))continue;
-    best={...next,dist};
+    const contacts=others.filter(o=>{const r=o.rot*Math.PI/180,c=Math.cos(r),s=Math.sin(r),dx=next.x-o.x,dz=next.z-o.z,x=dx*c-dz*s,z=dx*s+dz*c,turn=Math.abs(Math.round((angle-o.rot)/90))%2,w=turn?a.d:a.w,d=turn?a.w:a.d;return Math.abs(Math.abs(x)-(w+o.w)/2)<.06&&Math.abs(z)<(d+o.d)/2-.05||Math.abs(Math.abs(z)-(d+o.d)/2)<.06&&Math.abs(x)<(w+o.w)/2-.05}).length;
+    if(!best||contacts>best.contacts||contacts===best.contacts&&dist<best.dist)best={...next,dist,contacts};
    }
   }
   if(best)return{x:best.x,z:best.z,rot:best.rot};
