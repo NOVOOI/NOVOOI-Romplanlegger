@@ -92,6 +92,11 @@
  );
  // Colors sampled from the LK Hjelle swatch photos. Surface detail is simulated.
  const hjelleFinishes=[
+  ['hjelle-bardal-110','Bardal 110','Tekstil','#b6aea0',.97,'weave',.05],
+  ['hjelle-capture-4301','Capture 4301','Tekstil','#a29c90',.97,'weave',.05],
+  ['hjelle-hallingdal-227','Hallingdal 227','Tekstil','#b6a18c',.97,'weave',.05],
+  ['hjelle-remix-762','Remix 762','Tekstil','#536678',.97,'weave',.05],
+  ['hjelle-moonlight','Saueskinn Moonlight','Skinn','#d6d0c3',1,'weave',.025],
   ['hjelle-bardal-220','Bardal 220','Tekstil','#b6b2aa',.97,'weave',.05],
   ['hjelle-vintage-cognac','Vintage Cognac','Skinn','#935932',.49,'leather',.06],
   ['hjelle-hemsen-sand','Hemsen Anilin Sand','Skinn','#8d6e4c',.59,'leather',.06],
@@ -117,6 +122,11 @@
   else if(has(/vidar(?:\s*4)?[ -]*0*733\b/))id='vidar-733';
   else if(has(/noble.*cognac|cognac.*noble/))id='noble-cognac';
   else if(has(/noble.*black|black.*noble/))id='noble-black';
+  else if(has(/saueskinn.*moonlight|moonlight.*saueskinn/))id='hjelle-moonlight';
+  else if(has(/\bbardal 110\b/))id='hjelle-bardal-110';
+  else if(has(/\bcapture 4301\b/))id='hjelle-capture-4301';
+  else if(has(/\bhallingdal(?: 65)? 227\b/))id='hjelle-hallingdal-227';
+  else if(has(/\bremix 762\b/))id='hjelle-remix-762';
   else if(has(/\bbardal 220\b/))id='hjelle-bardal-220';
   else if(has(/cognac.*vintage|vintage.*cognac/))id='hjelle-vintage-cognac';
   else if(has(/hemsen.*sand|sand.*hemsen/))id='hjelle-hemsen-sand';
