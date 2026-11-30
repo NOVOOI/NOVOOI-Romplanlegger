@@ -184,7 +184,7 @@
  /* Use metre-space box projection so texture scale does not depend on source format or UVs. */
  function project(mesh,tile){const T=root.THREE,source=mesh.geometry,geo=source.index?source.toNonIndexed():source.clone(),positions=geo.getAttribute('position'),uv=new Float32Array(positions.count*2),a=new T.Vector3(),b=new T.Vector3(),c=new T.Vector3(),n=new T.Vector3(),ab=new T.Vector3(),ac=new T.Vector3();
   for(let i=0;i<positions.count;i+=3){a.fromBufferAttribute(positions,i).applyMatrix4(mesh.matrixWorld);b.fromBufferAttribute(positions,Math.min(i+1,positions.count-1)).applyMatrix4(mesh.matrixWorld);c.fromBufferAttribute(positions,Math.min(i+2,positions.count-1)).applyMatrix4(mesh.matrixWorld);n.crossVectors(ab.subVectors(b,a),ac.subVectors(c,a));const x=Math.abs(n.x),y=Math.abs(n.y),z=Math.abs(n.z);for(let j=0;j<3&&i+j<positions.count;j++){const p=j===0?a:j===1?b:c;uv[(i+j)*2]=(x>=y&&x>=z?p.z:p.x)/tile[0];uv[(i+j)*2+1]=(y>=x&&y>=z?p.z:p.y)/tile[1]}}
-  geo.setAttribute('uv',new T.BufferAttribute(uv,2));return geo;
+  geo.setAttribute('uv',new T.BufferAttribute(uv,2));geo.setDrawRange(source.drawRange.start,source.drawRange.count);return geo;
  }
  const tonningOakIds=new Set([65961,65962,65965,65968,65972,65977,73072]);
  function catalogueFinish(productId){return tonningOakIds.has(Number(productId))?'oak-white':null}
