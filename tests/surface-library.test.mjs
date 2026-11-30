@@ -29,3 +29,20 @@ test('Tonning & Stryn material fallback keeps original textured, coloured and me
   assert.deepEqual(Array.from(model.children.slice(1),m=>m.material),[painted,textured,metal]);
   assert.equal(lib.recipe('Treverk','Hvitoljet').base,'oak-white');
 });
+
+test('all four Hjelle textile families use the same numbered recipe in swatches, saved selections and rendering',()=>{
+ const lib=context().NovooiSurfaceLibrary;
+ const cases=[['Bardal (GU)','hjelle-bardal-110'],['Capture (Gabriel)','hjelle-capture-4301'],['Hallingdal 65 (Kvadrat)','hjelle-hallingdal-227'],['Remix (Kvadrat)','hjelle-remix-762']];
+ for(const id of [57636,57717,58080,58153])for(const [value,base] of cases){const name=id===57636?'Tekstil (Prisgruppe 1)':'Tekstil',shop={id,attrs:[{name,terms:cases.map(([name])=>({name}))}]},selection={[name]:value},choice=lib.selected(shop,selection);assert.equal(choice.base,base);assert.equal(lib.get(choice.id).base,base);assert.equal(lib.get(lib.productVariantId(shop,name,value)).base,base);assert.equal(choice.value,value);assert.equal(choice.attribute,name);assert.equal(lib.get(choice.id).color,choice.color);}
+ assert.equal(lib.productVariantId({id:123},'Tekstil','Remix (Kvadrat)'),lib.variantId('Tekstil','Remix (Kvadrat)'));
+});
+test('English Textile on Siesta wins over the independent frame finish',()=>{
+ const lib=context().NovooiSurfaceLibrary,shop={id:73613,attrs:[{name:'Materiale',terms:[{name:'Sort eik - Sort Kanvas'}]},{name:'Textile',terms:[{name:'Dunes Dark Brown'},{name:'Cognac Vintage'},{name:'Bardal 220'}]}]};
+ const choices=lib.choices(shop,{});assert.equal(choices.length,3);assert.ok(choices.every(e=>e.attribute==='Textile'));assert.equal(lib.selected(shop,{Materiale:'Sort eik - Sort Kanvas',Textile:'Cognac Vintage'}).base,'hjelle-vintage-cognac');
+});
+test('selecting a Hjelle textile after Originalfil activates it and preserves the chosen frame',async()=>{
+ const lib=context().NovooiSurfaceLibrary,shop={id:73613,type:'variable',variantsLoaded:true,attrs:[{name:'Materiale',terms:[{name:'Sort eik - Sort Kanvas'}]},{name:'Textile',terms:[{name:'Cognac Vintage'}]}],vars:[{sel:{Materiale:'Sort eik - Sort Kanvas',Textile:'Cognac Vintage'}}]},item={u:'a',pid:'siesta',surface:'original',sel:{Materiale:'Sort eik - Sort Kanvas'}},p={id:'siesta',rec:{productId:73613},shop};
+ const c=vm.createContext({NovooiHjelle:globalThis.NovooiHjelle,isArchiveLamp:()=>false,NovooiSurfaceLibrary:{...lib,ready:async()=>{}},NovooiWorkspace:{moduleAttribute:()=>null},variantChangeBusy:false,READ_ONLY:false,S:{items:[item]},ui:{rtab:'cat'},product:()=>p,ensureProductVariants:async()=>{},optionAvail:()=>true,clampInRoom:()=>{},floorPositionValid:()=>true,objs:new Map(),syncItems:()=>{},renderTotals:()=>{},commit:()=>{},renderSelbar:()=>{},toast:m=>{throw Error(m)}});
+ vm.runInContext(html.slice(html.indexOf('function surfaceIdForItem('),html.indexOf('function commonSurfaceChoices(')),c);const a=html.indexOf('async function changeItemAttributes(');vm.runInContext(html.slice(a,html.indexOf('\nfunction ',a)),c);
+ await c.changeItemAttributes([item],'Textile','Cognac Vintage');assert.equal(item.sel.Materiale,'Sort eik - Sort Kanvas');assert.equal(lib.get(item.surface).base,'hjelle-vintage-cognac');
+});
