@@ -2,6 +2,11 @@
 (function(root){
  const entries=[
   {id:'keeep-fiord-blue',name:'Fiord · blå',group:'Tekstil',color:'#526e85',roughness:.95,grain:'weave',bumpScale:.00012,tile:[.04,.04],source:'KEEEP Fiord 2 · illustrert tekstil'},
+  {id:'hilo-cifrado-0121',name:'Cifrado 0121',group:'Tekstil',color:'#c7c2b5',roughness:1,texture:'hilo-cifrado-0121-color.jpg',tile:[0.2789, 0.3964],source:'Cifrado 0121 · produsentens tekstilbilde · tilnærmet fysisk skala'},
+  {id:'hilo-gentle-0733',name:'Gentle 0733',group:'Tekstil',color:'#8798a2',roughness:1,texture:'hilo-gentle-0733-color.jpg',normal:'hilo-gentle-0733-normal.jpg',rough:'hilo-gentle-0733-roughness.jpg',tile:[0.3723, 0.5292],source:'Gentle 0733 · produsentens tekstil og PBR-kart'},
+  {id:'hilo-grain-61229',name:'Grain 61229',group:'Tekstil',color:'#d1c8ad',roughness:1,texture:'hilo-grain-61229-color.jpg',tile:[0.2, 0.2],source:'Grain 61229 · produsentens tekstilbilde · tilnærmet fysisk skala'},
+  {id:'hilo-mylla-0971',name:'Mylla 0971',group:'Tekstil',color:'#686a46',roughness:1,texture:'hilo-mylla-0971-color.jpg',normal:'hilo-mylla-0971-normal.jpg',rough:'hilo-mylla-0971-roughness.jpg',tile:[0.4032, 0.4059],source:'Mylla 0971 · produsentens tekstil og PBR-kart'},
+  {id:'hilo-vidar-0386',name:'Vidar 0386',group:'Tekstil',color:'#3b3430',roughness:1,texture:'hilo-vidar-0386-color.jpg',normal:'hilo-vidar-0386-normal.jpg',rough:'hilo-vidar-0386-roughness.jpg',tile:[0.2789, 0.3932],source:'Vidar 0386 · produsentens tekstil og PBR-kart'},
   {id:'vidar-333',name:'Vidar 333',group:'Tekstil',color:'#9a8170',roughness:1,texture:'vidar-0333-color.jpg',normal:'vidar-0333-normal.jpg',rough:'vidar-0333-roughness.jpg',tile:[.2789,.3932],source:'Kvadrat Vidar 4 / 0333 · produsentens tekstur'},
   {id:'fabric-sand',name:'Stoff · sand',group:'Tekstil',color:'#c8baa3',roughness:1,pattern:'weave',tile:[.15,.15],source:'Generisk stoff · illustrasjon'},
   {id:'fabric-grey',name:'Stoff · grå',group:'Tekstil',color:'#81888a',roughness:1,pattern:'weave',tile:[.15,.15],source:'Generisk stoff · illustrasjon'},
@@ -119,6 +124,7 @@
   else if(has(/\bclay[ -]*0*11\b/))id='clay-0011';
   else if(has(/\bclay[ -]*0*14\b/))id='clay-0014';
   else if(has(/hallingdal[ -]*0*130\b/))id='hallingdal-130';
+  else if(has(/^(?:cifrado 0?121|gentle(?: 2)? 0?733|grain 61229|mylla 0?971|vidar(?: 4)? 0?386)$/)){const key=norm(value).replace(/(?:gentle 2|vidar 4)/,m=>m.split(' ')[0]),match=key.match(/^(cifrado|gentle|grain|mylla|vidar) (\d+)$/);id='hilo-'+match[1]+'-'+(match[1]==='grain'?match[2]:match[2].padStart(4,'0'));}
   else if(has(/vidar(?:\s*4)?[ -]*0*733\b/))id='vidar-733';
   else if(has(/noble.*cognac|cognac.*noble/))id='noble-cognac';
   else if(has(/noble.*black|black.*noble/))id='noble-black';
@@ -148,13 +154,14 @@
   else if(has(/bla|blue|navy/))id='blue-matte';else if(has(/gronn|green|olive/))id='green-matte';else if(has(/rod|red|burgundy/))id='red-matte';else if(has(/gra|grey|gray/))id='grey-matte';else if(has(/beige|sand|cream/))id='beige-matte';else if(has(/brun|brown|cognac/))id='brown-matte';else if(has(/gul|yellow|mustard/))id='yellow-matte';else if(has(/oransje|orange/))id='orange-matte';else if(has(/rosa|pink/))id='pink-matte';else if(has(/lilla|purple/))id='purple-matte';
   else if(materialAttribute.test(a))return {id:'neutral',name:value,group:'Materiale',color:'#bcb9b2',roughness:.65,source:'Materialet finnes i nettbutikken. Ingen verifisert tekstur eller fargeprøve ennå; vises nøytralt.'};
   else return null;
-  const base=lookup.get(id);return {...base,base:id,...(has(/oljet|oiled/)&&base.group==='Tre'?{roughness:.5}:has(/lakk|lacquer/)&&base.group==='Tre'?{roughness:.32}:{}),...(id==='vidar-333'?{}:{source:base.source+' · tilnærmet visning av nettbutikkvarianten'})};
+  const base=lookup.get(id);return {...base,base:id,...(has(/oljet|oiled/)&&base.group==='Tre'?{roughness:.5}:has(/lakk|lacquer/)&&base.group==='Tre'?{roughness:.32}:{}),...(id==='vidar-333'||id.startsWith('hilo-')?{}:{source:base.source+' · tilnærmet visning av nettbutikkvarianten'})};
  }
  // Family names on these four store pages explicitly refer to these colour numbers.
  const hjelleTextileProducts=new Set([57636,57717,58080,58153]);
  const hjelleTextileNames={'bardal (gu)':'Bardal 110','capture (gabriel)':'Capture 4301','hallingdal 65 (kvadrat)':'Hallingdal 227','remix (kvadrat)':'Remix 762'};
  function productVariantId(shop,attribute,value){
-  const resolved=hjelleTextileProducts.has(Number(shop?.id))&&/textil|tekstil|trekk|stoff|fabric|uphol/i.test(attribute)?hjelleTextileNames[norm(value)]:null;
+  const hiloNames={cifrado:'Cifrado 0121',gentle:'Gentle 0733',grain:'Grain 61229',mylla:'Mylla 0971',vidar:'Vidar 0386'};
+  const resolved=Number(shop?.id)===67831&&/textil|tekstil|trekk|stoff|fabric|uphol/i.test(attribute)?hiloNames[norm(value)]:hjelleTextileProducts.has(Number(shop?.id))&&/textil|tekstil|trekk|stoff|fabric|uphol/i.test(attribute)?hjelleTextileNames[norm(value)]:null;
   return variantId(attribute,value,resolved);
  }
  function variantId(attribute,value,resolved){return 'variant:'+encodeURIComponent(JSON.stringify(resolved&&resolved!==value?[attribute,value,resolved]:[attribute,value]))}

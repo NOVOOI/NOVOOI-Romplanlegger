@@ -55,3 +55,19 @@ test('Gaia upholstery does not recolour its separate metal legs',()=>{
  const c=context(),T=c.THREE;vm.runInContext(html.slice(html.indexOf('function hjelleDwgFamily('),html.indexOf('function applyHjelleMaterials(')),c);
  const model=new T.Group(),leg=new T.Mesh(new T.BoxGeometry(.03,.2,.03)),seat=new T.Mesh(new T.BoxGeometry(2,.3,.7));leg.position.y=.1;seat.position.y=.4;model.add(leg,seat);const zones=c.hjelleZones(model,'gaia','LK Hjelle - Gaia - 3 Seater.dwg');assert.equal(zones.get(leg),'metal');assert.equal(zones.get(seat),'textile');
 });
+
+test('Hi Lo store textile names resolve to five authentic numbered supplier textures on both modules',async()=>{
+ const c=context(),lib=c.NovooiSurfaceLibrary,T=c.THREE,shop={id:67831,type:'variable',attrs:[{name:'Modul',terms:['Midtmodul','Hjørnemodul']},{name:'Tekstil',terms:['Cifrado','Gentle','Grain','Mylla','Vidar']}]};
+ const codes={Cifrado:'0121',Gentle:'0733',Grain:'61229',Mylla:'0971',Vidar:'0386'};
+ for(const module of ['Midtmodul','Hjørnemodul'])for(const [name,code] of Object.entries(codes)){
+  const choice=lib.selected(shop,{Modul:module,Tekstil:name});assert.equal(choice.value,name);assert.equal(choice.texture,`hilo-${name.toLowerCase()}-${code}-color.jpg`);
+  assert.equal(lib.get(JSON.parse(JSON.stringify(choice.id))).texture,choice.texture);
+  const model=new T.Group();model.userData.shared='all';model.add(new T.Mesh(new T.BoxGeometry(),new T.MeshStandardMaterial()));await lib.ready([choice.id]);lib.apply(model,choice.id);assert.ok(model.children[0].material.map);assert.equal(model.children[0].material.metalness,0);
+ }
+ assert.equal(lib.choices(shop).length,5);assert.equal(lib.recipe('Tekstil','Vidar').base,'fabric-grey');
+});
+test('Hi Lo textiles leave the separately modelled plastic glides unchanged',()=>{
+ const c=context(),T=c.THREE,lib=c.NovooiSurfaceLibrary;Object.assign(c,{NovooiSurfaceLibrary:lib,surfaceIdForItem:()=>lib.productVariantId({id:67831},'Tekstil','Mylla')});
+ const start=html.indexOf('function applyHiLoMaterials(');vm.runInContext(html.slice(start,html.indexOf('function applyMaterialOverrides(',start)),c);
+ const g=new T.Group();g.userData.shared='all';const body=new T.Mesh(new T.BoxGeometry(1,1,1),new T.MeshStandardMaterial());body.name='AV54 Uphol';body.position.y=.55;const feet=new T.Mesh(new T.BoxGeometry(.1,.03,.1),new T.MeshStandardMaterial({color:'black'}));feet.name='AV54 Glide';const original=feet.material;g.add(body,feet);assert.equal(c.applyHiLoMaterials(g,{shop:{id:67831}},{}),true);assert.equal(feet.material,original);assert.ok(body.material.map);
+});
