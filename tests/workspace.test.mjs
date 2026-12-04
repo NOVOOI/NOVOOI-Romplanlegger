@@ -94,3 +94,8 @@ test('stable cutaway measures covered share, keeps walls behind the focus and hi
  const edge={a:{x:250,z:0},b:{x:250,z:195}},grazing=W.wallOcclusion(edge,camera,[{x:400,z:200}],260,26,null);assert.equal(grazing.share,0);
  assert.equal(W.wallOcclusion(edge,camera,[{x:400,z:200}],260,26,null,25).share,1);
 });
+
+test('closed CAD ZIPs expose their actual export format and group with sibling exports',()=>{
+ for(const [title,format] of [['Chair.rvt_.zip','rvt'],['Chair.rfa.zip','rfa'],['Chair.lcf_-1.zip','lcf'],['Chair.gsm.zip','gsm'],['Chair.nwd.zip','nwd']])assert.equal(W.sourceFormat({title}),format);
+ const groups=W.sourceGroups([{id:'a',productId:1,title:'Chair.rvt_.zip'},{id:'b',productId:1,title:'Chair.skp.zip'}]);assert.equal(groups.length,1);assert.equal(groups[0].files[0].id,'b');
+});

@@ -46,3 +46,12 @@ test('selecting a Hjelle textile after Originalfil activates it and preserves th
  vm.runInContext(html.slice(html.indexOf('function surfaceIdForItem('),html.indexOf('function commonSurfaceChoices(')),c);const a=html.indexOf('async function changeItemAttributes(');vm.runInContext(html.slice(a,html.indexOf('\nfunction ',a)),c);
  await c.changeItemAttributes([item],'Textile','Cognac Vintage');assert.equal(item.sel.Materiale,'Sort eik - Sort Kanvas');assert.equal(lib.get(item.surface).base,'hjelle-vintage-cognac');
 });
+
+test('leather and Seat swatches take upholstery priority over wood and base colours',()=>{
+ const lib=context().NovooiSurfaceLibrary;
+ for(const name of ['Leather','Skinn','Seat']){const shop={attrs:[{name,terms:[{name:'Black Leather'},{name:'Light Brown Leather'}]},{name:'Material',terms:[{name:'Oak'},{name:'Walnut'}]},{name:'Base Color',terms:[{name:'Black'},{name:'Silver'}]}]},choices=lib.choices(shop);assert.equal(choices.length,2);assert.ok(choices.every(c=>c.attribute===name&&c.group==='Skinn'));assert.equal(lib.selected(shop,{[name]:'Black Leather',Material:'Oak'}).base,'leather-black')}
+});
+test('Gaia upholstery does not recolour its separate metal legs',()=>{
+ const c=context(),T=c.THREE;vm.runInContext(html.slice(html.indexOf('function hjelleDwgFamily('),html.indexOf('function applyHjelleMaterials(')),c);
+ const model=new T.Group(),leg=new T.Mesh(new T.BoxGeometry(.03,.2,.03)),seat=new T.Mesh(new T.BoxGeometry(2,.3,.7));leg.position.y=.1;seat.position.y=.4;model.add(leg,seat);const zones=c.hjelleZones(model,'gaia','LK Hjelle - Gaia - 3 Seater.dwg');assert.equal(zones.get(leg),'metal');assert.equal(zones.get(seat),'textile');
+});

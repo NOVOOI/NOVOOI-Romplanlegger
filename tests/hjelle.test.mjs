@@ -15,3 +15,9 @@ test('all seven currently unreadable products expose no broken primary; unrelate
  for(const id of [56517,57461,58001,57462,58111,58132,61604]){assert.equal(H.spec(id).unavailable,true);assert.equal(H.files([{id:'broken',productId:id}]).length,0);assert.equal(H.models([{rec:{productId:id,drive:'broken'}}]).length,0);assert.equal(H.target(id),null)}
  assert.equal(H.files([{id:'valid-other',productId:123}]).length,1);
 });
+
+test('background catalogue uses only audited Hjelle sources and passes the audited entry to the importer',async()=>{
+ const {readFileSync}=await import('node:fs'),{default:vm}=await import('node:vm'),html=readFileSync('public/planner.html','utf8'),spec=H.spec(73613),f={id:spec.file,productId:73613,title:'Siesta Classic.zip',mod:'one'};let options;
+ const c=vm.createContext({NovooiHjelle:H,DS:{st:{}},renderDS:()=>{},ARCS:new Map(),IDB:{get:async()=>null},dalCabinetDriveId:'none',zenArchiveColor:()=>null,downloadDriveFile:async()=>new ArrayBuffer(0),importDriveBuf:async(_f,_b,o)=>options=o,cyclopSource:'none',custom:new Map(),toast:()=>{},invalidModel:()=>false});const start=html.indexOf('async function importDrive(driveClient'),end=html.indexOf('async function importDriveBuf(',start);vm.runInContext(html.slice(start,end),c);await c.importDrive({},f,false);assert.equal(options.onlyEntry,H.target(73613));assert.equal(options.firstOnly,true);
+ assert.match(html.slice(html.indexOf('async function startCatalogPreviews('),start),/NovooiHjelle\.files\(DS\.index\)/);
+});
