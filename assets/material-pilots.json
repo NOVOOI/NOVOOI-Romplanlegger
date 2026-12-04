@@ -7,20 +7,58 @@
       "widthM": 0.2789,
       "heightM": 0.3932,
       "normal": "+Y",
-      "note": "Produsentens PBR-kart, optimalisert til 1024 piksler p\u00e5 lengste side."
+      "note": "Produsentens PBR-kart, optimalisert til 1024 piksler på lengste side."
     },
     {
       "material": "Walnut-V",
-      "source": "&Tradition Pavilion AV1, innebygd leverand\u00f8rtekstur i Drive-filen",
+      "source": "&Tradition Pavilion AV1, innebygd leverandørtekstur i Drive-filen",
       "widthM": 0.3048,
       "heightM": 0.3048
     },
     {
       "material": "Hallingdal 130",
-      "source": "&Tradition Inland sofa corner AV41 / Textile / H-130.png \u00b7 leverand\u00f8rens modellarkiv",
+      "source": "&Tradition Inland sofa corner AV41 / Textile / H-130.png · leverandørens modellarkiv",
       "widthM": 0.14,
       "heightM": 0.21,
       "note": "Illustrert fysisk skala, JPEG optimalisert til 512 piksler."
+    },
+    {
+      "material": "Vidar 0386",
+      "url": "https://www.kvadrat.dk/en/products/upholstery/8484-vidar-4",
+      "widthM": 0.2789,
+      "heightM": 0.3932,
+      "normal": "+Y",
+      "note": "Produsentens PBR-kart, nedskalert til maks 1024 piksler. Fargenummer bekreftet av NOVOOIs variantbilder."
+    },
+    {
+      "material": "Gentle 0733",
+      "url": "https://www.kvadrat.dk/en/products/upholstery/13018-gentle-2",
+      "widthM": 0.3723,
+      "heightM": 0.5292,
+      "normal": "+Y",
+      "note": "Produsentens PBR-kart, nedskalert til maks 1024 piksler. Fargenummer bekreftet av NOVOOIs variantbilder."
+    },
+    {
+      "material": "Mylla 0971",
+      "url": "https://www.kvadrat.dk/en/products/upholstery/13033-mylla",
+      "widthM": 0.4032,
+      "heightM": 0.4059,
+      "normal": "+Y",
+      "note": "Produsentens PBR-kart, nedskalert til maks 1024 piksler. Fargenummer bekreftet av NOVOOIs variantbilder."
+    },
+    {
+      "material": "Cifrado 0121",
+      "url": "https://kvadrat-imageresizer.azureedge.net/iri/C9C09C1E-BEF8-4D69-AFC26261E1587844",
+      "widthM": 0.2789,
+      "heightM": 0.3964,
+      "note": "Produsentens tekstilbilde. Fargenummer bekreftet av NOVOOIs variantbilder. Fysisk teksturskala er tilnærmet; ingen produsentnormaler tilgjengelig."
+    },
+    {
+      "material": "Grain 61229",
+      "url": "https://www.gabrielfabrics.com/productmedia/skjc2gpr/grain_61229.jpg",
+      "widthM": 0.2,
+      "heightM": 0.2,
+      "note": "Produsentens tekstilbilde. Fargenummer bekreftet av NOVOOIs variantbilder. Fysisk teksturskala er tilnærmet; ingen produsentnormaler tilgjengelig."
     }
   ],
   "assets": [
@@ -53,6 +91,72 @@
       "sha256": "aef495db869b350adb1cbd6cff649e0c4f1e9511d78a511801aade8ab6c79070",
       "bytes": 78053,
       "payload": "inland-hallingdal-130.json"
+    },
+    {
+      "file": "hilo-vidar-0386-color.jpg",
+      "sha256": "f5e3517e5d504dd711132db8d44f71789dd714701dc687958bf1324be12ffd81",
+      "bytes": 200753,
+      "payload": "hilo-vidar-0386-color.json"
+    },
+    {
+      "file": "hilo-vidar-0386-normal.jpg",
+      "sha256": "db349bf44cd2db3b9efb91061f89300ede47b1b72e94d971897a4e1b0a34f82b",
+      "bytes": 309538,
+      "payload": "hilo-vidar-0386-normal.json"
+    },
+    {
+      "file": "hilo-vidar-0386-roughness.jpg",
+      "sha256": "b89fcf580511386ea24ea01499077dce144405915d27a8f64704940325ca9bf9",
+      "bytes": 315639,
+      "payload": "hilo-vidar-0386-roughness.json"
+    },
+    {
+      "file": "hilo-gentle-0733-color.jpg",
+      "sha256": "6444d94e86fa4bbbe72b6dde9bcaff0e3f150be1c6431904f4d2e8aec04eb90a",
+      "bytes": 150799,
+      "payload": "hilo-gentle-0733-color.json"
+    },
+    {
+      "file": "hilo-gentle-0733-normal.jpg",
+      "sha256": "7051b76047af2d7349504475f8733d000130b8c7b7110fed7b461e45607cffd0",
+      "bytes": 193230,
+      "payload": "hilo-gentle-0733-normal.json"
+    },
+    {
+      "file": "hilo-gentle-0733-roughness.jpg",
+      "sha256": "e0ca017ba34207c8aa0c9cc4053af151c625d7127ed7543b44dc6d7ae6d2fda5",
+      "bytes": 274445,
+      "payload": "hilo-gentle-0733-roughness.json"
+    },
+    {
+      "file": "hilo-mylla-0971-color.jpg",
+      "sha256": "6f688552400fe13a3d1cd17ddf922f5fefa524de38326f4ff35984a5c0360c61",
+      "bytes": 340939,
+      "payload": "hilo-mylla-0971-color.json"
+    },
+    {
+      "file": "hilo-mylla-0971-normal.jpg",
+      "sha256": "65696d378d3de6ca6ba7bc10f2ae0c7652cc78dcdb758b18aba502a1c545ee1b",
+      "bytes": 411958,
+      "payload": "hilo-mylla-0971-normal.json"
+    },
+    {
+      "file": "hilo-mylla-0971-roughness.jpg",
+      "sha256": "e434c41fde654f7baabe31dd84845369ddda4cf59c79c01659e61d05fb86459e",
+      "bytes": 383258,
+      "payload": "hilo-mylla-0971-roughness.json"
+    },
+    {
+      "file": "hilo-cifrado-0121-color.jpg",
+      "sha256": "9ff5e3747188b62d840c96eee9c37568ad6d4632315e3667fe198d92ebb1d48a",
+      "bytes": 243538,
+      "payload": "hilo-cifrado-0121-color.json"
+    },
+    {
+      "file": "hilo-grain-61229-color.jpg",
+      "sha256": "f1bc271848a062dd714ea32ef3e795d54f13833f9b727bf3799979c52acc307c",
+      "bytes": 590753,
+      "payload": "hilo-grain-61229-color.json"
     }
   ]
 }

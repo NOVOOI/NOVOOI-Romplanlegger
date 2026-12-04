@@ -99,3 +99,8 @@ test('closed CAD ZIPs expose their actual export format and group with sibling e
  for(const [title,format] of [['Chair.rvt_.zip','rvt'],['Chair.rfa.zip','rfa'],['Chair.lcf_-1.zip','lcf'],['Chair.gsm.zip','gsm'],['Chair.nwd.zip','nwd']])assert.equal(W.sourceFormat({title}),format);
  const groups=W.sourceGroups([{id:'a',productId:1,title:'Chair.rvt_.zip'},{id:'b',productId:1,title:'Chair.skp.zip'}]);assert.equal(groups.length,1);assert.equal(groups[0].files[0].id,'b');
 });
+
+test('Hi Lo alternate exports collapse to one preferred model per module',()=>{
+ const list=[];for(const module of ['Single','Corner'])for(const ext of ['obj','3ds','skp'])list.push({id:module+ext,rec:{productId:67831,entry:`Hi_Lo_Sofa_${module}_Module_AV54.${ext}`}});
+ const choices=globalThis.NovooiWorkspace.modelChoices(list);assert.equal(choices.length,2);assert.ok(choices.every(p=>p.rec.entry.endsWith('.3ds')));
+});
